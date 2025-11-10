@@ -10,8 +10,8 @@ interface HatStore {
 
 const defaultState: HatStore = {
 	currentPixels: [],
-	gridWidth: 8,
-	gridHeight: 6,
+	gridWidth: 32,
+	gridHeight: 12,
 	currentColor: '#ff0000',
 	hatName: 'Untitled Hat'
 };

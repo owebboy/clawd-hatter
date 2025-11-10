@@ -31,17 +31,19 @@ A comprehensive pixel-perfect hat design system for Clawd, your adorable 8-bit s
 ### 📐 Technical Specifications
 
 **Clawd's Dimensions:**
-- Width: 8 pixels
-- Height: 7 pixels
-- Total body pixels: ~22 pixels
-- Color: `#d4967a` (peachy/salmon)
-- Eyes: `#000000` (black)
+- Width: 32 pixels
+- Height: 25 pixels
+- Total body pixels: ~550 pixels
+- Body color: `#d4967a` (peachy/salmon)
+- Eyes: 2x2 black pixel blocks at (11,7) and (19,7)
+- Features: Ears/arms on sides, legs at bottom
 
 **Recommended Hat Dimensions:**
-- Width: 8 pixels (matches Clawd's width)
-- Height: 4-6 pixels
-- Total pixels: 8-12 pixels
-- Position: Starts at y=0 or negative y values (above Clawd's head)
+- Width: 32 pixels (matches Clawd's max width)
+- Height: 10-12 pixels (proportional to body)
+- Total pixels: 100-200 pixels for most designs
+- Position: y=0 sits on top of head; use negative y values (-1, -2, etc.) for height
+- Center position: x=16 (middle of Clawd's head)
 
 ## Getting Started
 
@@ -103,11 +105,17 @@ npm run preview
 {
   "id": "my-custom-hat",
   "name": "My Awesome Hat",
-  "width": 8,
-  "height": 6,
+  "width": 32,
+  "height": 12,
   "pixels": [
-    { "x": 3, "y": -1, "color": "#ff0000" },
-    { "x": 4, "y": -1, "color": "#ff0000" }
+    { "x": 14, "y": -2, "color": "#ff0000" },
+    { "x": 15, "y": -2, "color": "#ff0000" },
+    { "x": 16, "y": -2, "color": "#ff0000" },
+    { "x": 17, "y": -2, "color": "#ff0000" },
+    { "x": 13, "y": -1, "color": "#ff0000" },
+    { "x": 14, "y": -1, "color": "#ff0000" },
+    { "x": 17, "y": -1, "color": "#ff0000" },
+    { "x": 18, "y": -1, "color": "#ff0000" }
   ],
   "createdAt": "2025-11-10T00:00:00.000Z"
 }

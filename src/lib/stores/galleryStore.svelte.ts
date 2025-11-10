@@ -1,194 +1,171 @@
 import type { Hat } from '$lib/types/hat.types';
 
-// Pre-made hat designs for Clawd (8 pixels wide, positioned above his head)
+// Pre-made hat designs for Clawd (32 pixels wide, scaled for 32x25 Clawd)
 export const presetHats: Hat[] = [
 	{
 		id: 'top-hat',
 		name: 'Top Hat',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Hat brim (wide)
-			{ x: 2, y: 0, color: '#000000' },
-			{ x: 3, y: 0, color: '#000000' },
-			{ x: 4, y: 0, color: '#000000' },
-			{ x: 5, y: 0, color: '#000000' },
-			// Hat crown (tall)
-			{ x: 3, y: -1, color: '#000000' },
-			{ x: 4, y: -1, color: '#000000' },
-			{ x: 3, y: -2, color: '#000000' },
-			{ x: 4, y: -2, color: '#000000' },
-			{ x: 3, y: -3, color: '#000000' },
-			{ x: 4, y: -3, color: '#000000' }
+			// Hat crown (tall - 4 pixels tall, 8 pixels wide, centered)
+			...Array.from({ length: 8 }, (_, i) => ({ x: 12 + i, y: -4, color: '#000000' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 12 + i, y: -3, color: '#000000' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 12 + i, y: -2, color: '#000000' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 12 + i, y: -1, color: '#000000' })),
+			// Hat brim (wide - 16 pixels wide, centered)
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 0, color: '#000000' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 1, color: '#000000' }))
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'beanie',
 		name: 'Cozy Beanie',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Pom-pom
-			{ x: 3, y: -3, color: '#ff1493' },
-			{ x: 4, y: -3, color: '#ff1493' },
-			// Hat body
-			{ x: 2, y: -2, color: '#7f00ff' },
-			{ x: 3, y: -2, color: '#7f00ff' },
-			{ x: 4, y: -2, color: '#7f00ff' },
-			{ x: 5, y: -2, color: '#7f00ff' },
-			{ x: 2, y: -1, color: '#7f00ff' },
-			{ x: 3, y: -1, color: '#7f00ff' },
-			{ x: 4, y: -1, color: '#7f00ff' },
-			{ x: 5, y: -1, color: '#7f00ff' },
-			// Brim
-			{ x: 2, y: 0, color: '#4b0082' },
-			{ x: 3, y: 0, color: '#4b0082' },
-			{ x: 4, y: 0, color: '#4b0082' },
-			{ x: 5, y: 0, color: '#4b0082' }
+			// Pom-pom (3x3 pixels on top, centered)
+			...Array.from({ length: 3 }, (_, i) => ({ x: 14 + i, y: -6, color: '#ff1493' })),
+			...Array.from({ length: 3 }, (_, i) => ({ x: 14 + i, y: -5, color: '#ff1493' })),
+			...Array.from({ length: 3 }, (_, i) => ({ x: 14 + i, y: -4, color: '#ff1493' })),
+			// Hat body (purple, rounded)
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -3, color: '#7f00ff' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: -2, color: '#7f00ff' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: -1, color: '#7f00ff' })),
+			// Brim (indigo)
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 0, color: '#4b0082' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 1, color: '#4b0082' }))
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'crown',
 		name: 'Royal Crown',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Crown points
-			{ x: 2, y: -2, color: '#ffd700' },
-			{ x: 4, y: -2, color: '#ffd700' },
-			// Crown body
-			{ x: 2, y: -1, color: '#ffd700' },
-			{ x: 3, y: -1, color: '#ffd700' },
-			{ x: 4, y: -1, color: '#ffd700' },
-			{ x: 5, y: -1, color: '#ffd700' },
-			{ x: 2, y: 0, color: '#ffd700' },
-			{ x: 3, y: 0, color: '#ffd700' },
-			{ x: 4, y: 0, color: '#ffd700' },
-			{ x: 5, y: 0, color: '#ffd700' },
-			// Jewels
-			{ x: 3, y: 0, color: '#ff0000' },
-			{ x: 4, y: 0, color: '#0000ff' }
+			// Crown points (5 points across)
+			...Array.from({ length: 2 }, (_, i) => ({ x: 9 + i, y: -4, color: '#ffd700' })),
+			...Array.from({ length: 2 }, (_, i) => ({ x: 13 + i, y: -4, color: '#ffd700' })),
+			...Array.from({ length: 2 }, (_, i) => ({ x: 17 + i, y: -4, color: '#ffd700' })),
+			...Array.from({ length: 2 }, (_, i) => ({ x: 21 + i, y: -4, color: '#ffd700' })),
+			// Crown body (gold)
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -3, color: '#ffd700' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -2, color: '#ffd700' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -1, color: '#ffd700' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 0, color: '#ffd700' })),
+			// Jewels (red and blue, centered)
+			{ x: 13, y: -1, color: '#ff0000' },
+			{ x: 14, y: -1, color: '#ff0000' },
+			{ x: 17, y: -1, color: '#0000ff' },
+			{ x: 18, y: -1, color: '#0000ff' }
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'baseball-cap',
 		name: 'Baseball Cap',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Cap dome
-			{ x: 3, y: -1, color: '#ff0000' },
-			{ x: 4, y: -1, color: '#ff0000' },
-			{ x: 2, y: 0, color: '#ff0000' },
-			{ x: 3, y: 0, color: '#ff0000' },
-			{ x: 4, y: 0, color: '#ff0000' },
-			{ x: 5, y: 0, color: '#ff0000' },
-			// Brim
-			{ x: 1, y: 1, color: '#8b4513' },
-			{ x: 2, y: 1, color: '#8b4513' },
-			{ x: 3, y: 1, color: '#8b4513' }
+			// Cap dome (red, rounded)
+			...Array.from({ length: 10 }, (_, i) => ({ x: 11 + i, y: -3, color: '#ff0000' })),
+			...Array.from({ length: 12 }, (_, i) => ({ x: 10 + i, y: -2, color: '#ff0000' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -1, color: '#ff0000' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 0, color: '#ff0000' })),
+			// Brim (brown, extending forward)
+			...Array.from({ length: 8 }, (_, i) => ({ x: 6 + i, y: 1, color: '#8b4513' })),
+			...Array.from({ length: 10 }, (_, i) => ({ x: 5 + i, y: 2, color: '#8b4513' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 4 + i, y: 3, color: '#8b4513' }))
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'witch-hat',
 		name: 'Witch Hat',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Hat point
-			{ x: 3, y: -4, color: '#4b0082' },
-			{ x: 3, y: -3, color: '#4b0082' },
-			{ x: 4, y: -3, color: '#4b0082' },
-			{ x: 2, y: -2, color: '#4b0082' },
-			{ x: 3, y: -2, color: '#4b0082' },
-			{ x: 4, y: -2, color: '#4b0082' },
-			{ x: 5, y: -2, color: '#4b0082' },
-			// Brim (wide)
-			{ x: 1, y: -1, color: '#4b0082' },
-			{ x: 2, y: -1, color: '#4b0082' },
-			{ x: 3, y: -1, color: '#4b0082' },
-			{ x: 4, y: -1, color: '#4b0082' },
-			{ x: 5, y: -1, color: '#4b0082' },
-			{ x: 6, y: -1, color: '#4b0082' }
+			// Hat point (tall, purple)
+			{ x: 15, y: -10, color: '#4b0082' },
+			{ x: 16, y: -10, color: '#4b0082' },
+			...Array.from({ length: 2 }, (_, i) => ({ x: 15 + i, y: -9, color: '#4b0082' })),
+			...Array.from({ length: 4 }, (_, i) => ({ x: 14 + i, y: -8, color: '#4b0082' })),
+			...Array.from({ length: 6 }, (_, i) => ({ x: 13 + i, y: -7, color: '#4b0082' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 12 + i, y: -6, color: '#4b0082' })),
+			...Array.from({ length: 10 }, (_, i) => ({ x: 11 + i, y: -5, color: '#4b0082' })),
+			...Array.from({ length: 12 }, (_, i) => ({ x: 10 + i, y: -4, color: '#4b0082' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -3, color: '#4b0082' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: -2, color: '#4b0082' })),
+			// Wide brim
+			...Array.from({ length: 20 }, (_, i) => ({ x: 6 + i, y: -1, color: '#4b0082' })),
+			...Array.from({ length: 22 }, (_, i) => ({ x: 5 + i, y: 0, color: '#4b0082' }))
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'chef-hat',
 		name: 'Chef Hat',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Puffy top
-			{ x: 2, y: -3, color: '#ffffff' },
-			{ x: 3, y: -3, color: '#ffffff' },
-			{ x: 4, y: -3, color: '#ffffff' },
-			{ x: 5, y: -3, color: '#ffffff' },
-			{ x: 2, y: -2, color: '#ffffff' },
-			{ x: 3, y: -2, color: '#ffffff' },
-			{ x: 4, y: -2, color: '#ffffff' },
-			{ x: 5, y: -2, color: '#ffffff' },
-			// Band
-			{ x: 2, y: -1, color: '#ffffff' },
-			{ x: 3, y: -1, color: '#ffffff' },
-			{ x: 4, y: -1, color: '#ffffff' },
-			{ x: 5, y: -1, color: '#ffffff' },
-			{ x: 2, y: 0, color: '#c0c0c0' },
-			{ x: 3, y: 0, color: '#c0c0c0' },
-			{ x: 4, y: 0, color: '#c0c0c0' },
-			{ x: 5, y: 0, color: '#c0c0c0' }
+			// Puffy top (white, rounded)
+			...Array.from({ length: 10 }, (_, i) => ({ x: 11 + i, y: -6, color: '#ffffff' })),
+			...Array.from({ length: 12 }, (_, i) => ({ x: 10 + i, y: -5, color: '#ffffff' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -4, color: '#ffffff' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -3, color: '#ffffff' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -2, color: '#ffffff' })),
+			...Array.from({ length: 12 }, (_, i) => ({ x: 10 + i, y: -1, color: '#ffffff' })),
+			// Band (light gray)
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 0, color: '#c0c0c0' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 1, color: '#c0c0c0' }))
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'party-hat',
 		name: 'Party Hat',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
-			// Hat point
-			{ x: 3, y: -4, color: '#ff00ff' },
-			// Upper
-			{ x: 3, y: -3, color: '#ffff00' },
-			{ x: 4, y: -3, color: '#ffff00' },
-			// Middle
-			{ x: 2, y: -2, color: '#00ffff' },
-			{ x: 3, y: -2, color: '#00ffff' },
-			{ x: 4, y: -2, color: '#00ffff' },
-			{ x: 5, y: -2, color: '#00ffff' },
+			// Hat point (colorful stripes)
+			{ x: 15, y: -10, color: '#ff00ff' },
+			{ x: 16, y: -10, color: '#ff00ff' },
+			...Array.from({ length: 2 }, (_, i) => ({ x: 15 + i, y: -9, color: '#ff00ff' })),
+			...Array.from({ length: 4 }, (_, i) => ({ x: 14 + i, y: -8, color: '#ffff00' })),
+			...Array.from({ length: 6 }, (_, i) => ({ x: 13 + i, y: -7, color: '#ffff00' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 12 + i, y: -6, color: '#00ffff' })),
+			...Array.from({ length: 10 }, (_, i) => ({ x: 11 + i, y: -5, color: '#00ffff' })),
+			...Array.from({ length: 12 }, (_, i) => ({ x: 10 + i, y: -4, color: '#ff00ff' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 9 + i, y: -3, color: '#ff00ff' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: -2, color: '#ffff00' })),
 			// Base
-			{ x: 2, y: -1, color: '#ff00ff' },
-			{ x: 3, y: -1, color: '#ff00ff' },
-			{ x: 4, y: -1, color: '#ff00ff' },
-			{ x: 5, y: -1, color: '#ff00ff' }
+			...Array.from({ length: 18 }, (_, i) => ({ x: 7 + i, y: -1, color: '#ff00ff' })),
+			...Array.from({ length: 20 }, (_, i) => ({ x: 6 + i, y: 0, color: '#ff00ff' }))
 		],
 		createdAt: new Date()
 	},
 	{
 		id: 'santa-hat',
 		name: 'Santa Hat',
-		width: 8,
-		height: 6,
+		width: 32,
+		height: 12,
 		pixels: [
 			// White pom-pom
-			{ x: 2, y: -4, color: '#ffffff' },
-			{ x: 3, y: -4, color: '#ffffff' },
-			// Hat body
-			{ x: 2, y: -3, color: '#ff0000' },
-			{ x: 3, y: -3, color: '#ff0000' },
-			{ x: 4, y: -3, color: '#ff0000' },
-			{ x: 3, y: -2, color: '#ff0000' },
-			{ x: 4, y: -2, color: '#ff0000' },
-			{ x: 5, y: -2, color: '#ff0000' },
+			...Array.from({ length: 4 }, (_, i) => ({ x: 6 + i, y: -10, color: '#ffffff' })),
+			...Array.from({ length: 4 }, (_, i) => ({ x: 6 + i, y: -9, color: '#ffffff' })),
+			...Array.from({ length: 4 }, (_, i) => ({ x: 6 + i, y: -8, color: '#ffffff' })),
+			// Hat body (red, angled)
+			...Array.from({ length: 6 }, (_, i) => ({ x: 8 + i, y: -7, color: '#ff0000' })),
+			...Array.from({ length: 8 }, (_, i) => ({ x: 10 + i, y: -6, color: '#ff0000' })),
+			...Array.from({ length: 10 }, (_, i) => ({ x: 11 + i, y: -5, color: '#ff0000' })),
+			...Array.from({ length: 12 }, (_, i) => ({ x: 12 + i, y: -4, color: '#ff0000' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 13 + i, y: -3, color: '#ff0000' })),
+			...Array.from({ length: 14 }, (_, i) => ({ x: 13 + i, y: -2, color: '#ff0000' })),
 			// White trim
-			{ x: 2, y: -1, color: '#ffffff' },
-			{ x: 3, y: -1, color: '#ffffff' },
-			{ x: 4, y: -1, color: '#ffffff' },
-			{ x: 5, y: -1, color: '#ffffff' }
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: -1, color: '#ffffff' })),
+			...Array.from({ length: 16 }, (_, i) => ({ x: 8 + i, y: 0, color: '#ffffff' }))
 		],
 		createdAt: new Date()
 	}

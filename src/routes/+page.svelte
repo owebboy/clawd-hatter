@@ -155,7 +155,7 @@
 			</div>
 			<div class="preview-content">
 				<div class="clawd-preview">
-					<Clawd pixelSize={25} hat={hatStore.currentPixels} />
+					<Clawd pixelSize={12} hat={hatStore.currentPixels} />
 				</div>
 				<p class="preview-hint">
 					👆 This is how Clawd looks with your hat!

@@ -15,7 +15,7 @@
 		width,
 		height,
 		pixels,
-		pixelSize = 30,
+		pixelSize = 15,
 		currentColor,
 		onPixelClick,
 		showGrid = true

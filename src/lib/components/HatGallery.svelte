@@ -17,7 +17,7 @@
 		{#each hats as hat}
 			<div class="hat-card">
 				<button class="hat-preview" onclick={() => onSelectHat?.(hat)} title="Load {hat.name}">
-					<Clawd pixelSize={15} hat={hat.pixels} />
+					<Clawd pixelSize={6} hat={hat.pixels} />
 				</button>
 				<div class="hat-info">
 					<span class="hat-name">{hat.name}</span>
